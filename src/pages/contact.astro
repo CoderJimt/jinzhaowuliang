@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBlock from '../components/CtaBlock.astro';
+import TallyEmbed from '../components/TallyEmbed.astro';
+import { site } from '../site.config';
+import { pageTitle } from '../lib/seo';
+import { contactPage } from '../lib/schema';
+
+const h1 = '联系今朝无量';
+const description = `联系${site.brand.name}：填写诊断问卷，或直接发邮件说明你的场景。${site.contact.responseTime}。`;
+const jsonLd = [contactPage('/contact/', { name: h1, description })];
+---
+<BaseLayout title={pageTitle(h1)} description={description} jsonLd={jsonLd}>
+  <header class="page-head">
+    <div class="container">
+      <p class="eyebrow">联系</p>
+      <h1>{h1}</h1>
+      <p class="lede">
+        想聊诊断、搭建还是陪跑，从诊断问卷开始最省时间；还在犹豫，可以先看<a href="/services/">服务边界</a>再决定。
+      </p>
+      <div class="hero-actions">
+        <CtaBlock kind="diagnosis" label="填写诊断问卷" href="#diagnosis" />
+      </div>
+    </div>
+  </header>
+
+  <section class="section" id="diagnosis">
+    <div class="container">
+      <h2 class="section-title">诊断问卷</h2>
+      <p class="lede">5 分钟填完。我会在{site.contact.responseTime}，并约一次 30 或 60 分钟的访谈。</p>
+      <TallyEmbed src={site.forms.tallyDiagnosisUrl} title="诊断问卷" height={760} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>响应与边界</h2>
+      <dl class="kv">
+        <div><dt>响应时间</dt><dd>{site.contact.responseTime}</dd></div>
+        {
+          site.contact.email && (
+            <div>
+              <dt>邮箱</dt>
+              <dd><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></dd>
+            </div>
+          )
+        }
+        <div><dt>不承诺</dt><dd>不保证爆款、ROI、搜索排名或被 AI 引用</dd></div>
+        <div><dt>前提</dt><dd>业务事实与案例数据由你提供并确认脱敏</dd></div>
+      </dl>
+      <p class="meta">提交问卷后，你会被带到确认页，说明已收到；邮件回复只发给填写时留下的邮箱。</p>
+    </div>
+  </section>
+</BaseLayout>

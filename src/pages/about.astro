@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBlock from '../components/CtaBlock.astro';
+import { site } from '../site.config';
+import { pageTitle } from '../lib/seo';
+import { person, profilePage, aboutPage } from '../lib/schema';
+
+const h1 = `${site.brand.name}：把真实经验做成可被搜索的获客资产`;
+const description = `关于${site.brand.name}：在做什么、怎么判断一个案例是否可信、不承诺什么，以及为什么平台只做触手、证据留在独立站。`;
+const jsonLd = [
+  person(),
+  profilePage('/about/', { name: h1, description }),
+  aboutPage('/about/', { name: h1, description }),
+];
+---
+<BaseLayout title={pageTitle(h1)} description={description} jsonLd={jsonLd}>
+  <header class="page-head">
+    <div class="container">
+      <p class="eyebrow">关于</p>
+      <h1>{h1}</h1>
+      <p class="lede">{site.brand.description}</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>在做的事</h2>
+      <p>
+        只做两件事：把 AI 带货短视频做成一条能被测量、能被复盘的流程；把这些流程里真实发生过的经验，写成能被搜索到、被 AI 引用的独立站页面。
+      </p>
+      <p>前者产出案例，后者把案例变成证据。两边用的是同一批事实。</p>
+
+      <h2>怎么判断一个案例可不可信</h2>
+      <p>一个案例至少要能回答四个问题，才算写完了：</p>
+      <ul>
+        <li><strong>约束是什么</strong>：品类、预算、团队、平台、周期。</li>
+        <li><strong>选了什么、放弃了什么</strong>：为什么选 A 不选 B。</li>
+        <li><strong>结果是多少</strong>：完播、3 秒留存、点击、转化、单条成本、返工次数。</li>
+        <li><strong>哪里失败过、什么情况下别照搬</strong>：失败点和适用边界。</li>
+      </ul>
+      <p>没有数据的地方，就写没有数据；不适合的品类，直接写不适合。</p>
+
+      <h2>案例从哪里来</h2>
+      <p>
+        有客户案例时，写客户确认脱敏的项目；还没有可公开的客户案例时，写公开报道里的真实案例拆解——页面会明确标注「不是我们的客户项目」，数字可溯源到原始来源，推断一律标注「拆解判断」。
+      </p>
+
+      <h2>不承诺什么</h2>
+      <ul>
+        <li>不保证爆款、ROI 与转化率。</li>
+        <li>不保证搜索排名，也不保证被 AI 引用。</li>
+        <li>不替客户编业务事实与案例数据：案例里的事实由客户提供并确认脱敏。</li>
+      </ul>
+
+      <h2>平台与口径</h2>
+      <p>
+        平台只做触手，独立站做证据锚点。平台正文不发链接、不写「主页有链接」，只写「搜{site.brand.name}」；完整数据、失败点和边界留在这里。
+      </p>
+      {
+        site.brand.sameAs.length > 0 ? (
+          <ul>
+            {site.brand.sameAs.map((url) => (
+              <li>
+                <a href={url} rel="me noopener" target="_blank">
+                  {url}
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="muted">平台账号陆续占位中，占位完成后会在这里列出全部账号。</p>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <CtaBlock kind="cases" note="先看案例，再决定要不要做诊断。" />
+    </div>
+  </section>
+</BaseLayout>

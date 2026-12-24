@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../site.config';
+import { pageTitle } from '../lib/seo';
+---
+<BaseLayout title={pageTitle('页面不存在')} description="你要找的页面不存在，可能已经移动或删除。" noindex>
+  <header class="page-head">
+    <div class="container">
+      <p class="eyebrow">404</p>
+      <h1>这个页面不存在</h1>
+      <p class="lede">可能是链接写错了，或者页面已经移动。可以从这里继续：</p>
+      <p class="hero-actions">
+        <a class="quiet" href="/">回首页 →</a>
+        <a class="quiet" href="/cases/">看案例 →</a>
+        <a class="quiet" href="/services/">看服务 →</a>
+      </p>
+      <p class="meta">或者直接搜「{site.brand.name}」找到独立站。</p>
+    </div>
+  </header>
+</BaseLayout>

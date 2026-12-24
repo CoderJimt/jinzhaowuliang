@@ -1,0 +1,30 @@
+---
+import { site, type CtaKind } from '../site.config';
+
+interface Props {
+  kind: CtaKind;
+  /** 覆盖配置里的默认落点（例如案例页指向对应服务的锚点） */
+  href?: string;
+  /** 覆盖配置里的默认文案 */
+  label?: string;
+  note?: string;
+}
+
+const { kind, href, label, note } = Astro.props;
+const cta = site.cta[kind];
+const target = href ?? cta.href;
+const text = label ?? cta.label;
+const isExternal = /^https?:\/\//.test(target);
+---
+<div class="cta-block">
+  <a
+    class="btn btn-primary"
+    href={target}
+    data-cta="primary"
+    data-cta-kind={kind}
+    {...(isExternal ? { target: '_blank', rel: 'noopener' } : {})}
+  >
+    {text}
+  </a>
+  {note && <p class="cta-note">{note}</p>}
+</div>

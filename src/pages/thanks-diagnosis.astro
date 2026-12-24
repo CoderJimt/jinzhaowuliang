@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../site.config';
+import { pageTitle } from '../lib/seo';
+
+const description = '感谢提交诊断问卷，确认页。';
+---
+<BaseLayout title={pageTitle('已收到你的诊断问卷')} description={description} noindex>
+  <header class="page-head">
+    <div class="container">
+      <p class="eyebrow">已收到</p>
+      <h1>诊断问卷收到了</h1>
+      <p class="lede">
+        我会在{site.contact.responseTime}，并约一次 30 或 60 分钟的访谈。在此之前，可以先看看<a href="/cases/">案例</a>或<a href="/services/">服务边界</a>。
+      </p>
+    </div>
+  </header>
+</BaseLayout>

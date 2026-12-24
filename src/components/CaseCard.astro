@@ -1,0 +1,22 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, isoDate } from '../lib/dates';
+
+interface Props {
+  entry: CollectionEntry<'cases'>;
+}
+const { entry } = Astro.props;
+const d = entry.data;
+---
+<article class="card">
+  <p class="card-kicker">
+    <span class="chip">{d.category}</span>
+    {d.origin === 'public' && <span class="chip chip--muted">公开拆解</span>}
+    <span class="meta">{d.sector}</span>
+  </p>
+  <h3 class="card-title"><a href={`/cases/${entry.id}/`}>{d.title}</a></h3>
+  <p class="card-text">{d.description}</p>
+  <p class="meta">
+    <time datetime={isoDate(d.updatedAt)}>{formatDate(d.updatedAt)}</time> 更新
+  </p>
+</article>

@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBlock from '../components/CtaBlock.astro';
+import CaseCard from '../components/CaseCard.astro';
+import { site } from '../site.config';
+import { getCases, getServices } from '../lib/content';
+import { homeTitle } from '../lib/seo';
+import { person, website, profilePage } from '../lib/schema';
+
+const cases = (await getCases()).slice(0, 3);
+const hasPublicCase = cases.some((c) => c.data.origin === 'public');
+const services = await getServices();
+const title = homeTitle();
+const jsonLd = [website(), person(), profilePage('/', { name: title, description: site.brand.description })];
+---
+<BaseLayout title={title} description={site.brand.description} jsonLd={jsonLd}>
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow">{site.brand.name} · 独立站</p>
+      <h1>{site.brand.tagline}</h1>
+      <p class="lede">{site.brand.description}</p>
+      <div class="hero-actions">
+        <CtaBlock kind="diagnosis" note="5 分钟问卷，再约 30 分钟访谈。" />
+        <a class="quiet" href={site.cta.cases.href}>{site.cta.cases.label} →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">这里只有三类内容</h2>
+      <div class="grid grid-3">
+        <article class="card">
+          <p class="card-index">01</p>
+          <h3 class="card-title">案例复盘</h3>
+          <p class="card-text">
+            每篇写清约束、输入条件、方案取舍、实测指标、失败点与适用边界。数据是测出来的，失败点也照写。
+          </p>
+          <a class="card-link" href="/cases/">看案例 →</a>
+        </article>
+        <article class="card">
+          <p class="card-index">02</p>
+          <h3 class="card-title">{site.brand.columns.notes}<span class="muted"> · 钩子文章</span></h3>
+          <p class="card-text">
+            每周一篇判断文章：结论前置，有数据、有失败、有边界，最后附一份你能自己打勾的检查表。
+          </p>
+          <a class="card-link" href="/notes/">读文章 →</a>
+        </article>
+        <article class="card">
+          <p class="card-index">03</p>
+          <h3 class="card-title">服务与边界</h3>
+          <p class="card-text">
+            诊断、搭建、陪跑三层。每一层都先写「适合谁、不适合谁、不承诺什么」，再谈报价。
+          </p>
+          <a class="card-link" href="/services/">看服务 →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">精选案例</h2>
+        <a class="quiet" href={site.cta.cases.href}>全部案例 →</a>
+      </div>
+      {
+        hasPublicCase && (
+          <p class="section-note" data-public-note>
+            带「公开拆解」标记的，拆的是公开报道里的第三方案例，不是我们承接的项目；首批客户案例在脱敏确认中，确认后会替换进来。
+          </p>
+        )
+      }
+      {
+        cases.length > 0 ? (
+          <div class="grid grid-3">
+            {cases.map((entry) => (
+              <CaseCard entry={entry} />
+            ))}
+          </div>
+        ) : (
+          <div class="grid grid-3">
+            {[1, 2, 3].map((n) => (
+              <div class="card card-placeholder">
+                <p class="card-index">0{n}</p>
+                <p class="card-text">案例位 · 正在脱敏整理，第一个案例上线后会自动出现在这里。</p>
+              </div>
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  {
+    services.length > 0 && (
+      <section class="section">
+        <div class="container">
+          <h2 class="section-title">服务入口</h2>
+          <div class="grid grid-3">
+            {services.map((s) => (
+              <a class="card card--link" href={`/services/#${s.data.tier}`}>
+                <p class="card-kicker">
+                  <span class="chip">{s.data.name}</span>
+                </p>
+                <p class="card-text">{s.data.summary}</p>
+                <span class="card-link">看适合谁、不适合谁 →</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">口径</h2>
+      <ul class="principles">
+        <li>
+          <strong>只写发生过的。</strong>每个结论后面要有约束、有数据、有失败点；没有数据的地方，就写没有数据。
+        </li>
+        <li>
+          <strong>先写边界。</strong>不承诺爆款、ROI、搜索排名，也不承诺被 AI 引用。
+        </li>
+        <li>
+          <strong>平台只做触手。</strong>完整数据与失败点留在独立站；平台正文不发链接，只写搜「{site.brand.name}」。
+        </li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,9 @@
+---
+interface Props {
+  data: Record<string, unknown>[];
+}
+const { data } = Astro.props;
+const payload = data.length === 1 ? data[0] : { '@graph': data };
+const json = JSON.stringify({ '@context': 'https://schema.org', ...payload }).replace(/</g, '\\u003c');
+---
+{data.length > 0 && <script is:inline type="application/ld+json" set:html={json}></script>}

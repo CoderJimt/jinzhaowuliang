@@ -1,0 +1,26 @@
+---
+interface Props {
+  /** Tally 嵌入地址；为空时显示「接入中」占位与联系提示 */
+  src?: string;
+  title: string;
+  height?: number;
+}
+
+const { src, title, height = 640 } = Astro.props;
+---
+{src ? (
+  <div class="tally" data-tally-embed>
+    <iframe
+      src={src}
+      title={title}
+      loading="lazy"
+      width="100%"
+      style={`height:${height}px`}
+    ></iframe>
+  </div>
+) : (
+  <div class="tally tally-pending" data-tally-pending>
+    <p class="tally-title">{title}</p>
+    <p class="muted">问卷正在接入，稍后开放。在此之前，可以先用邮件或站内联系方式说明你的情况。</p>
+  </div>
+)}

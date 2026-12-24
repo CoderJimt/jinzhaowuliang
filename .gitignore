@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-verify/
+.astro/
+.idea/
+.vscode/
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example

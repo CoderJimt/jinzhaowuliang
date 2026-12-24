@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaBlock from '../../components/CtaBlock.astro';
+import NoteCard from '../../components/NoteCard.astro';
+import { site } from '../../site.config';
+import { getNotes } from '../../lib/content';
+import { pageTitle } from '../../lib/seo';
+import { collectionPage } from '../../lib/schema';
+
+const notes = await getNotes();
+const h1 = `${site.brand.columns.notes}：钩子文章`;
+const description = `${site.brand.columns.notes}是${site.brand.name}的钩子文章栏目：每周一篇判断文章，结论前置、有数据、有失败、有边界，附客户可自评的检查表。`;
+const jsonLd = [
+  collectionPage('/notes/', {
+    name: h1,
+    description,
+    items: notes.map((n) => ({ name: n.data.title, url: `/notes/${n.id}/` })),
+  }),
+];
+---
+<BaseLayout title={pageTitle(h1)} description={description} jsonLd={jsonLd}>
+  <header class="page-head">
+    <div class="container">
+      <p class="eyebrow">钩子文章</p>
+      <h1>{h1}</h1>
+      <p class="lede">
+        每周一篇。标题就是结论，开头三句给判断，中间给数据和失败点，末尾给一份你能自己打勾的检查表。
+      </p>
+    </div>
+  </header>
+
+  <div class="container">
+    {
+      notes.length > 0 ? (
+        <div class="list">
+          {notes.map((entry) => (
+            <NoteCard entry={entry} />
+          ))}
+        </div>
+      ) : (
+        <div class="list">
+          <p class="empty-note">第一篇文章正在写。发布后会自动出现在这里。</p>
+        </div>
+      )
+    }
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <CtaBlock kind="subscribe" note="订阅后当天发你检查表；第 7 天邀请做一次诊断。" />
+    </div>
+  </section>
+</BaseLayout>

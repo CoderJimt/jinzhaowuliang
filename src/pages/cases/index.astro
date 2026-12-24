@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaBlock from '../../components/CtaBlock.astro';
+import CaseCard from '../../components/CaseCard.astro';
+import { site } from '../../site.config';
+import { getCases } from '../../lib/content';
+import { pageTitle } from '../../lib/seo';
+import { collectionPage } from '../../lib/schema';
+
+const cases = await getCases();
+const hasPublicCase = cases.some((c) => c.data.origin === 'public');
+const h1 = '案例复盘';
+const description = `${site.brand.name}的案例复盘：每篇写清背景与约束、输入条件、方案取舍、实测结果、失败与修正、适用边界与脱敏说明。`;
+const jsonLd = [
+  collectionPage('/cases/', {
+    name: h1,
+    description,
+    items: cases.map((c) => ({ name: c.data.title, url: `/cases/${c.id}/` })),
+  }),
+];
+---
+<BaseLayout title={pageTitle(h1)} description={description} jsonLd={jsonLd}>
+  <header class="page-head">
+    <div class="container">
+      <p class="eyebrow">案例</p>
+      <h1>{h1}</h1>
+      <p class="lede">
+        每个案例都按同一套结构写：背景与约束、输入条件、方案选择、实测结果、失败与修正、适用边界、脱敏说明。缺一项就不发。
+      </p>
+      {
+        hasPublicCase && (
+          <p class="notice" data-public-note>
+            <strong>带「公开拆解」标记的不是我们的客户项目。</strong>这三项未拿到可公开的客户案例前，先把公开报道里的真实案例按同一套结构拆开：数字与事实全部可溯源到文末来源，标注「拆解判断」的地方是笔者推断。我们的自有案例会按同一格式补进来。
+          </p>
+        )
+      }
+    </div>
+  </header>
+
+  <div class="container">
+    {
+      cases.length > 0 ? (
+        <div class="list">
+          {cases.map((entry) => (
+            <CaseCard entry={entry} />
+          ))}
+        </div>
+      ) : (
+        <div class="list">
+          <p class="empty-note">
+            首批 3 个案例正在脱敏整理中（1 个 AI 带货短视频、1 个客户需求实现、1 个独立站 / 内容流程）。上线后会自动出现在这里。
+          </p>
+        </div>
+      )
+    }
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <CtaBlock kind="diagnosis" note="看完案例，想知道自己的情况适不适合，先填问卷。" />
+    </div>
+  </section>
+</BaseLayout>

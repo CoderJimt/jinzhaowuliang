@@ -1,0 +1,18 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, isoDate } from '../lib/dates';
+
+interface Props {
+  entry: CollectionEntry<'notes'>;
+}
+const { entry } = Astro.props;
+const d = entry.data;
+---
+<article class="card">
+  <p class="card-kicker">
+    <span class="chip">判断</span>
+    <time class="meta" datetime={isoDate(d.publishedAt)}>{formatDate(d.publishedAt)}</time>
+  </p>
+  <h3 class="card-title"><a href={`/notes/${entry.id}/`}>{d.title}</a></h3>
+  <p class="card-text">{d.description}</p>
+</article>

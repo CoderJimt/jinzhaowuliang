@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaBlock from '../../components/CtaBlock.astro';
+import { site } from '../../site.config';
+import { getServices } from '../../lib/content';
+import { pageTitle } from '../../lib/seo';
+import { service, faqPage } from '../../lib/schema';
+
+const services = await getServices();
+const faqs = services.flatMap((s) => s.data.faq);
+const h1 = '服务与边界：诊断 / 搭建 / 陪跑';
+const description = `${site.brand.name}的三层服务包：诊断包、搭建包、陪跑包。每层都写清适合谁、不适合谁、交付物、周期、验收、报价结构与不承诺项。`;
+const jsonLd = [
+  service(services.map((s) => ({ name: s.data.name, summary: s.data.summary, tier: s.data.tier }))),
+  faqPage('/services/', faqs),
+];
+---
+<BaseLayout title={pageTitle(h1)} description={description} jsonLd={jsonLd}>
+  <header class="page-head">
+    <div class="container">
+      <p class="eyebrow">服务</p>
+      <h1>{h1}</h1>
+      <p class="lede">
+        先看每一层的「适合谁、不适合谁、不承诺什么」。如果看完能自己判断，就不需要聊；判断不了，再提交诊断问卷。
+      </p>
+    </div>
+  </header>
+
+  <div class="container">
+    {
+      services.map((s, i) => (
+        <section class="tier" id={s.data.tier} data-service-tier={s.data.tier}>
+          <div class="tier-head">
+            <span class="tier-num">0{i + 1}</span>
+            <h2>{s.data.name}</h2>
+          </div>
+          <p class="lede">{s.data.summary}</p>
+
+          <div class="tier-grid">
+            <div class="panel">
+              <h3>适合谁</h3>
+              <ul>
+                {s.data.fitFor.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+            <div class="panel panel--no">
+              <h3>不适合谁</h3>
+              <ul>
+                {s.data.notFitFor.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div class="prose">
+            <h3>交付物</h3>
+            <ul>
+              {s.data.deliverables.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+
+            <dl class="kv">
+              <div><dt>周期</dt><dd>{s.data.duration}</dd></div>
+              <div><dt>客户需提供</dt><dd>{s.data.clientInputs.join('；')}</dd></div>
+              <div><dt>验收标准</dt><dd>{s.data.acceptance.join('；')}</dd></div>
+              <div><dt>报价结构</dt><dd>{s.data.priceStructure}</dd></div>
+            </dl>
+          </div>
+
+          <div class="not-promised">
+            <strong>不承诺</strong>
+            <ul>
+              {s.data.notPromised.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="faq">
+            {s.data.faq.map((f) => (
+              <details>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <CtaBlock kind="diagnosis" note="先填问卷，再约 30 或 60 分钟访谈；诊断费可在后续搭建包中抵扣。" />
+    </div>
+  </section>
+</BaseLayout>

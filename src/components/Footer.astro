@@ -1,0 +1,40 @@
+---
+import { site } from '../site.config';
+
+const year = new Date().getFullYear();
+const footerNav = site.nav.filter((item) => item.href !== '/');
+const hostOf = (url: string) => {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return url;
+  }
+};
+---
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-line">{site.brand.footerLine}</p>
+    <nav class="footer-nav" aria-label="页脚导航">
+      {footerNav.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+    {
+      site.brand.sameAs.length > 0 && (
+        <p class="footer-nav">
+          {site.brand.sameAs.map((url) => (
+            <a href={url} rel="me noopener" target="_blank">
+              {hostOf(url)}
+            </a>
+          ))}
+        </p>
+      )
+    }
+    {
+      site.contact.email && (
+        <p class="footer-note">
+          <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+        </p>
+      )
+    }
+    <p class="footer-note">© {year} {site.brand.name} · {site.contact.responseTime}</p>
+  </div>
+</footer>

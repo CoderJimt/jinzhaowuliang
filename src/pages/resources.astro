@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBlock from '../components/CtaBlock.astro';
+import TallyEmbed from '../components/TallyEmbed.astro';
+import { site } from '../site.config';
+import { pageTitle } from '../lib/seo';
+
+const h1 = '资源：先拿检查表，再决定要不要聊';
+const description = `订阅${site.brand.name}：当天发你一份自评检查表，之后依次是案例页、服务边界说明，第 7 天邀请做一次诊断。`;
+---
+<BaseLayout title={pageTitle(h1)} description={description}>
+  <header class="page-head">
+    <div class="container">
+      <p class="eyebrow">资源</p>
+      <h1>{h1}</h1>
+      <p class="lede">不群发、不卖名单。只发四封，每一封都能让你自己判断要不要继续往下走。</p>
+      <div class="hero-actions">
+        <CtaBlock kind="subscribe" href="#subscribe" />
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">订阅后会收到什么</h2>
+      <div class="grid grid-2">
+        <article class="card">
+          <p class="card-kicker"><span class="chip">当天</span></p>
+          <h3 class="card-title">自评检查表</h3>
+          <p class="card-text">用 8 个问题检查你的内容有没有形成证据：有没有约束、有没有数据、有没有失败点、有没有边界。</p>
+        </article>
+        <article class="card">
+          <p class="card-kicker"><span class="chip">第 2 天</span></p>
+          <h3 class="card-title">一个案例页</h3>
+          <p class="card-text">看一个完整的案例长什么样：约束、方案取舍、实测指标、失败点和边界是怎么摆在一起的。</p>
+        </article>
+        <article class="card">
+          <p class="card-kicker"><span class="chip">第 5 天</span></p>
+          <h3 class="card-title">服务边界说明</h3>
+          <p class="card-text">诊断、搭建、陪跑分别适合谁、不适合谁、不承诺什么。看完再决定要不要聊。</p>
+        </article>
+        <article class="card">
+          <p class="card-kicker"><span class="chip">第 7 天</span></p>
+          <h3 class="card-title">邀请做一次诊断</h3>
+          <p class="card-text">如果前几封对你有用，回「诊断」两个字，我会发你问卷。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="subscribe">
+    <div class="container">
+      <h2 class="section-title">订阅 {site.brand.columns.notes}</h2>
+      <TallyEmbed src={site.forms.tallySubscribeUrl} title="订阅表单" height={520} />
+    </div>
+  </section>
+</BaseLayout>

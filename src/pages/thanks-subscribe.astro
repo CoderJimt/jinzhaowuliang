@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { pageTitle } from '../lib/seo';
+
+const description = '感谢订阅，确认页。';
+---
+<BaseLayout title={pageTitle('订阅成功')} description={description} noindex>
+  <header class="page-head">
+    <div class="container">
+      <p class="eyebrow">已订阅</p>
+      <h1>订阅成功，检查表马上发出</h1>
+      <p class="lede">
+        今天的邮件里是自评检查表；第 2 天发一个案例页，第 5 天发服务边界说明，第 7 天邀请你做一次诊断。没收到的话，看一眼垃圾邮件箱。
+      </p>
+    </div>
+  </header>
+</BaseLayout>

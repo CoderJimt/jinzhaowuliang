@@ -1,0 +1,143 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaBlock from '../../components/CtaBlock.astro';
+import { site } from '../../site.config';
+import { getNotes } from '../../lib/content';
+import { formatDate, isoDate } from '../../lib/dates';
+import { pageTitle } from '../../lib/seo';
+import { article } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const notes = await getNotes();
+  return notes.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const path = `/notes/${entry.id}/`;
+const jsonLd = [
+  article({
+    path,
+    headline: d.title,
+    description: d.description,
+    publishedAt: d.publishedAt,
+    updatedAt: d.updatedAt,
+    image: d.ogImage,
+  }),
+];
+
+const changelog = [...d.changelog].sort((a, b) => b.date.getTime() - a.date.getTime());
+---
+<BaseLayout
+  title={pageTitle(d.title)}
+  description={d.description}
+  canonicalPath={path}
+  ogImage={d.ogImage}
+  ogType="article"
+  noindex={d.draft}
+  publishedTime={isoDate(d.publishedAt)}
+  modifiedTime={isoDate(d.updatedAt)}
+  jsonLd={jsonLd}
+>
+  <article>
+    <header class="detail-head">
+      <div class="container">
+        <p class="eyebrow">{site.brand.columns.notes} · 钩子文章</p>
+        <h1>{d.title}</h1>
+        <p class="meta detail-meta">
+          <span>发布 <time datetime={isoDate(d.publishedAt)}>{formatDate(d.publishedAt)}</time></span>
+          <span>更新 <time datetime={isoDate(d.updatedAt)}>{formatDate(d.updatedAt)}</time></span>
+          <span>作者 {site.brand.name}</span>
+        </p>
+      </div>
+    </header>
+
+    <div class="container">
+      <section class="answer-box" data-note-block="conclusion" aria-label="结论">
+        <h2>先说结论</h2>
+        <ol>
+          {d.conclusion.map((c) => (
+            <li data-conclusion-item>{c}</li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="block prose">
+        <Content />
+      </section>
+
+      <section class="block" data-note-block="data">
+        <h2>数据与来源</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">指标</th>
+                <th scope="col">数值</th>
+                <th scope="col">说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              {d.data.map((row) => (
+                <tr>
+                  <td>{row.label}</td>
+                  <td class="num">{row.value}</td>
+                  <td>{row.note ?? '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="block" data-note-block="failures">
+        <h2>失败与修正</h2>
+        <ol class="failures">
+          {d.failures.map((f) => (
+            <li>
+              <p class="fail-problem">{f.problem}</p>
+              <p class="fail-fix">修正：{f.fix}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="block" data-note-block="boundaries">
+        <h2>适用边界</h2>
+        <ul>
+          {d.boundaries.map((b) => (
+            <li>{b}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="block" data-note-block="checklist">
+        <h2>自查清单</h2>
+        <ul class="checklist">
+          {d.checklist.map((item) => (
+            <li data-checklist-item>{item}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="block" data-note-block="changelog">
+        <h2>更新记录</h2>
+        <ul class="changelog">
+          {changelog.map((c) => (
+            <li>
+              <time datetime={isoDate(c.date)}>{formatDate(c.date)}</time>
+              <span>{c.note}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <footer class="detail-foot">
+        <p class="meta">作者：{site.brand.name} · 最后更新：{formatDate(d.updatedAt)}</p>
+        <CtaBlock kind="subscribe" note="订阅后当天发你检查表；第 7 天邀请做一次诊断。" />
+      </footer>
+    </div>
+  </article>
+</BaseLayout>
