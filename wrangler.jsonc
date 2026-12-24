@@ -1,0 +1,12 @@
+{
+  // Cloudflare Workers Builds（连接 Git 时建成了 Worker 而非 Pages）使用本文件部署静态资源。
+  // 部署命令：npx wrangler deploy（读取下面的 assets.directory 上传 dist）。
+  // 若改用 Cloudflare Pages 项目，本文件不参与构建，可保留。
+  "name": "jinzhaowuliang",
+  "compatibility_date": "2026-12-24",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

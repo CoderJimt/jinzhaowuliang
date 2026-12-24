@@ -1,4 +1,4 @@
-# 部署与接入（Cloudflare Pages + Tally + Resend）
+# 部署与接入（Cloudflare Pages / Workers + Tally + Resend）
 
 照着做一遍，全程 0 元。前置：仓库已推到 GitHub（`main` 分支）。
 
@@ -19,11 +19,37 @@
 
 > 构建次数：每次 push 1 次构建，每周发 1–3 页远低于 Pages Free 的 500 次/月。
 
+### 1.1 如果连接 Git 时建成了 Worker（Workers Builds）
+
+在 Workers & Pages 里直接「Connect to Git」会建成 **Worker** 项目，构建日志末尾执行的是 `npx wrangler deploy`，而仓库里没有 Worker 入口就会报：
+
+```
+✘ [ERROR] Missing entry-point to Worker script or to assets directory
+```
+
+不需要删项目重建，仓库根目录的 `wrangler.jsonc` 已声明为「仅静态资源」Worker：
+
+```jsonc
+{
+  "name": "jinzhaowuliang",
+  "compatibility_date": "2026-12-24",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
+```
+
+项目设置保持：Build command = `npm run build`、Output directory = `dist`，重新部署即可。`not_found_handling: "404-page"` 让不存在的路径返回 `dist/404.html`；`html_handling: "auto-trailing-slash"` 让 `/about` 自动 301 到 `/about/`，与 canonical 一致。
+
+有了 `wrangler.jsonc` 后，`wrangler deploy` 不会再自动跑 `astro add cloudflare`（日志里那几行 `Enabling image processing / sessions` 会消失），构建仍保持纯静态 `dist`。
+
 ## 2. 绑定域名
 
 1. 把 `jinzhaowuliang.com` 接入 Cloudflare（Nameserver 改为 Cloudflare 提供的两条）。
-2. Pages 项目 → **Custom domains** → 添加 `jinzhaowuliang.com`（需要的话再加 `www`，并在 Redirect Rules 里把 `www` 301 到裸域）。
-3. 证书自动签发；DNS 记录由 Pages 自动写入（橙色云朵即为代理状态，后面 Web Analytics 依赖它）。
+2. 绑定自定义域：Pages 项目 → **Custom domains**；Worker 项目 → **Settings → Domains & Routes → Add → Custom Domain**。加 `jinzhaowuliang.com`（需要的话再加 `www`，并在 Redirect Rules 里把 `www` 301 到裸域）。
+3. 证书自动签发；DNS 记录由 Cloudflare 自动写入（橙色云朵即为代理状态，后面 Web Analytics 依赖它）。
 
 ## 3. 开启 Cloudflare Web Analytics（访问统计）
 
