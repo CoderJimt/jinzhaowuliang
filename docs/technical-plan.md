@@ -366,7 +366,7 @@ GitHub Actions（`.github/workflows/ci.yml`）：`npm ci` → `npm run build` �
 | D5 | 域名 | **`https://jinzhaowuliang.com` 已定** | `src/site.config.ts → brand.url` |
 | D6 | 首页主 CTA | **做诊断**，「看案例」作次级文本链 | `src/pages/index.astro` |
 
-三项配置已全部落地：`forms.tallyDiagnosisUrl` / `forms.tallySubscribeUrl`（Tally 嵌入地址，已用 API 创建 `gb4KMJ` / `yXDV9d`）、`contact.email`（`hello@jinzhaowuliang.com`）。仅 `brand.sameAs` 留空（平台账号建好后填，function verify 仍提醒）。
+三项配置已全部落地：`forms.tallyDiagnosisUrl` / `forms.tallySubscribeUrl`（Tally 嵌入地址，已用 API 创建 `gb4KMJ` / `yXDV9d`）、`contact.email`（`hello@jinzhaowuliang.com`）。仅 `brand.sameAs` 留空（平台账号建好后填，`verify` 仍提醒）。
 
 ---
 
