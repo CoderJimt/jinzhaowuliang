@@ -6,7 +6,7 @@ import { site } from '../site.config';
 import { pageTitle } from '../lib/seo';
 import { contactPage } from '../lib/schema';
 
-const h1 = '联系今朝无量';
+const h1 = `联系${site.brand.name}`;
 const description = site.contact.email
   ? `联系${site.brand.name}：填写诊断问卷，或直接发邮件说明你的场景。${site.contact.responseTime}。`
   : `联系${site.brand.name}：填写诊断问卷，5 分钟说清你的场景。${site.contact.responseTime}。`;

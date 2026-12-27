@@ -4,9 +4,11 @@
 
 - 生产地址：<https://jinzhaowuliang.com>
 - 技术方案（冻结版）：[`docs/technical-plan.md`](docs/technical-plan.md)
+- SOP 复盘（进度、偏差修正、推广与跟进）：[`docs/SOP-REVIEW.md`](docs/SOP-REVIEW.md)
+- 客户站交付手册（可复用模板）：[`docs/CLIENT-DELIVERY.md`](docs/CLIENT-DELIVERY.md)
 - 部署手册：[`docs/DEPLOY.md`](docs/DEPLOY.md)
 - 表单与邮箱接入（Tally + Resend 操作手册）：[`docs/FORMS-EMAIL.md`](docs/FORMS-EMAIL.md)
-- 内容模板：[`docs/templates/`](docs/templates/)（案例 / 钩子文章 / 脱敏确认）
+- 内容模板：[`docs/templates/`](docs/templates/)（案例 / 钩子文章 / 脱敏确认 / starter / client-profile 示例）
 
 ## 技术栈（刻意保持最小）
 
@@ -49,11 +51,13 @@ src/
   lib/                  schema（JSON-LD 生成器）/ seo / dates / content（草稿过滤）
   pages/                路由，见 docs/technical-plan.md §3
   styles/global.css     设计令牌与全站样式
-public/                 robots.txt / favicon.svg / og/default.png
+public/                 favicon.svg / og/default.png（robots.txt 与 sitemap.xml 由端点按配置生成）
 scripts/
   verify.mjs            质量门（SOP 验收自动化）
-  og.html               OG 图模板（用无头 Chrome 重出 PNG）
-docs/                   技术方案 / 部署手册 / 表单与邮箱接入手册 / templates
+  og.mjs                按 site.config 重出 OG 图（npm run og）
+  new-client.mjs        一条命令生成新客户站（下方「给客户起一个新站」）
+  tally-provision.mjs   用 Tally API 建诊断问卷 + 订阅表单（读 site.config）
+docs/                   技术方案 / SOP 复盘 / 客户交付手册 / 部署 / 表单邮箱 / templates
 ```
 
 ## 怎么写内容
@@ -83,11 +87,13 @@ docs/                   技术方案 / 部署手册 / 表单与邮箱接入手�
 
 `npm run verify` 检查：正文直出（200 + 可见正文长度 + 唯一 h1）、title/description/canonical/og:image、JSON-LD 可解析且类型与路由匹配、每页唯一主 CTA、案例七块结构与指标/失败点、钩子结论 3 条与自查 5–8 项、robots 四个 AI 爬虫、sitemap 与页面集合一致、站内无死链、组件/布局/样式不出现品牌字面量、外部脚本白名单。CI（`.github/workflows/ci.yml`）在 PR 与 `main` 上强制跑。
 
-## 给客户复制一个新站（模板化）
+## 给客户起一个新站（模板化）
 
-1. GitHub 上把本仓库设为 Template repository，或 `git clone` 后重建 `.git`。
-2. 改 `src/site.config.ts`：品牌名、副标、解释句、域名、sameAs、CTA、表单 URL、联系方式。
-3. 清空 `src/content/{cases,notes,services}/*`，按模板写客户内容；`services` 三个包可按客户服务重写或删除。
-4. 换 `public/og/default.png` 与 `public/favicon.svg`。
-5. Cloudflare Pages 新建项目连新仓库，环境变量 `NODE_VERSION=22`。
-6. `npm run build && npm run verify` 全绿后绑定域名、接 Tally。
+```bash
+# profile 示例见 docs/templates/client-profile.example.json
+node scripts/new-client.mjs --profile ../client.json --out ../youpin --install --git
+```
+
+脚本会复制框架与文档、重写 `src/site.config.ts` 与包名/Wrangler 名、把 `docs/templates/starter/` 写进 `src/content/`（占位的三层服务 + 案例/文章草稿）、重出 OG 图、替换掉文档里的旧品牌。生成后 `npm run verify` 即可通过，再按 `docs/CLIENT-DELIVERY.md` 改客户文案、接 Tally 与邮箱、部署上线。完整步骤、必须替换的文件清单与验收表都在 [`docs/CLIENT-DELIVERY.md`](docs/CLIENT-DELIVERY.md)。
+
+> 手动方式也保留了：GitHub 上把本仓库设为 Template repository，新建仓库后按旧流程改 `src/site.config.ts`、清空 `src/content/`、重出 OG。但推荐用脚本，能避免漏改 `robots` / `wrangler` / 包名 / OG 图。

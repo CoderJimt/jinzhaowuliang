@@ -1,0 +1,12 @@
+{
+  "name": "示例品牌",
+  "slug": "example-brand",
+  "altName": ["Example Brand"],
+  "url": "https://example.com",
+  "tagline": "一句话副标 · 两段式",
+  "description": "一句话解释：你是谁、为谁解决什么问题、凭什么。",
+  "footerLine": "示例品牌｜一句话副标 · 两段式",
+  "notesColumn": "示例笔记",
+  "email": "hello@example.com",
+  "responseTime": "工作日 1–2 个工作日内回复"
+}

@@ -11,7 +11,9 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "verify": "PUBLIC_SHOW_DRAFTS=1 VERIFY_OUT_DIR=dist-verify astro build && node scripts/verify.mjs"
+    "verify": "PUBLIC_SHOW_DRAFTS=1 VERIFY_OUT_DIR=dist-verify astro build && node scripts/verify.mjs",
+    "og": "node scripts/og.mjs",
+    "new:client": "node scripts/new-client.mjs"
   },
   "dependencies": {
     "astro": "^7.5.3"

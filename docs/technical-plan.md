@@ -12,7 +12,7 @@
 | 编号 | 约束（来自 SOP-00/01/02/03/04/05/06/07） | 技术上如何保证 |
 |---|---|---|
 | R1 | 正文直出：`curl` 任意页面能看到标题与正文，禁纯客户端渲染空壳 | 纯静态构建，HTML 里就是全文；不引入 CSR 框架 |
-| R2 | AI 爬虫 200：robots 放行 GPTBot / ClaudeBot / PerplexityBot / Googlebot，带 Sitemap | `public/robots.txt` 手写固定内容 + 构建后校验脚本 |
+| R2 | AI 爬虫 200：robots 放行 GPTBot / ClaudeBot / PerplexityBot / Googlebot，带 Sitemap | `src/pages/robots.txt.ts` 按 `site.config` 生成 + 构建后校验脚本 |
 | R3 | Schema：首页/关于 `Person + ProfilePage`；案例/钩子 `Article`；服务 `Service`；FAQ `FAQPage`；联系 `ContactPage`。`name / alternateName / description / sameAs` 全站统一 | 单一品牌配置 + `src/lib/schema.ts` 生成器；`verify` 逐页解析 JSON-LD |
 | R4 | 每页字段：title、meta description、canonical、作者、发布日期、更新日期、OG 图、内链 | 布局组件强制 props；缺项在构建期报错 |
 | R5 | Sitemap 自动生成并提交；draft / noindex 不进 sitemap | `src/pages/sitemap.xml.ts` 自产单文件 sitemap |
@@ -97,7 +97,7 @@ Cloudflare Web Analytics **不支持自定义事件**（官方 FAQ 至今为 "no
 | `/thanks-diagnosis/` | `pages/thanks-diagnosis.astro` | 无，`noindex` | 无（转化计数页） | §2.5 |
 | `/thanks-subscribe/` | `pages/thanks-subscribe.astro` | 无，`noindex` | 无（转化计数页） | §2.5 |
 | `/404` | `pages/404.astro` | 无 | 回首页 | — |
-| `/robots.txt` | `public/robots.txt` | — | — | SOP-01 |
+| `/robots.txt` | `src/pages/robots.txt.ts` | — | — | SOP-01 |
 | `/sitemap.xml` | 构建生成 | — | — | SOP-01 |
 | `/llms.txt`（可选，M3） | `public/llms.txt` 或生成 | — | — | 增强 AI 引用 |
 
@@ -199,7 +199,7 @@ src/
 - **一处输出**：只有 `JsonLd.astro` 写 JSON-LD；多段用 `@graph` 合并成一段，减少重复。
 - **OG 图**：M1 用静态默认图 `/og/default.png`（1200×630，品牌词 + 副标 + 解释句）；自动生成（satori 类）列为 M4 可选项，不默认加依赖。
 - **sitemap**：`src/pages/sitemap.xml.ts` 产出单文件 `/sitemap.xml`；只列「已发布静态页 + 非草稿案例/钩子」，永不包含草稿、感谢页、404。构建期以 `getCollection` 的 `draft` 字段为准，与预览构建无关。
-- **robots.txt**：写死在 `public/`，内容与 SOP-01 一致（四个 AI 爬虫 Allow + Sitemap 行）；域名变更只改 `site.config.ts`，robots 里的 Sitemap 行由构建时的 `verify` 检查是否与配置一致（不一致报错，避免买域名后漏改）。
+- **robots.txt**：由 `src/pages/robots.txt.ts` 按 `site.config` 生成（四个 AI 爬虫 Allow + Sitemap 行）；域名变更只改 `site.config.ts`，robots 里的 Sitemap 行由构建时的 `verify` 检查是否与配置一致（2026-12-28 由静态文件改生成，见附录三）。
 - **llms.txt**（可选，M3）：站点清单 + 解释句 + 三个核心页链接，成本低、对 AI 检索友好；不做也不影响任何验收。
 - **内链**：案例正文至少 1 条站内链接、钩子正文至少 1 条站内链接（`verify` 检查）。
 
@@ -285,7 +285,8 @@ GitHub Actions（`.github/workflows/ci.yml`）：`npm ci` → `npm run build` �
 │  └─ styles/tokens.css
 ├─ scripts/
 │  ├─ verify.mjs                   ← 质量门（12 类检查）
-│  └─ og.html                      ← OG 图模板（用无头 Chrome 重出 PNG）
+│  ├─ og.mjs                       ← 按 site.config 重出 OG 图
+│  └─ new-client.mjs               ← 一条命令生成新客户站（见附录三）
 ├─ docs/
 │  ├─ technical-plan.md            ← 本文档（v1.0）
 │  ├─ TEMPLATE.md                  ← 新客户站复制清单
@@ -395,11 +396,11 @@ GitHub Actions（`.github/workflows/ci.yml`）：`npm ci` → `npm run build` �
 | `src/components/` | `Seo`、`JsonLd`、`Header`、`Footer`、`BrandMark`、`CtaBlock`、`TallyEmbed`、`CaseCard`、`NoteCard` |
 | `src/layouts/BaseLayout.astro` | 唯一布局：head、跳转链接、Header、main、Footer |
 | `src/pages/` | 首页、`/cases/`、`/cases/[slug]/`、`/notes/`、`/notes/[slug]/`、`/services/`、`/about/`、`/resources/`、`/contact/`、两个感谢页、404、`sitemap.xml` |
-| `public/` | `robots.txt`（四个 AI 爬虫 + Sitemap）、`favicon.svg`、`og/default.png`（1200×630） |
+| `public/` | `favicon.svg`、`og/default.png`（1200×630，由 `scripts/og.mjs` 生成） |
 | `src/content/services/` | 三层服务包（诊断 / 搭建 / 陪跑）：内容取自 SOP 服务边界表与三层产品包，价格为口径描述、不含数字 |
 | `docs/templates/case.md`、`src/content/notes/sample-draft.md` | 写作模板：数值全部「待填」。案例模板已移出 content（见下「2026-12-24 补充」）；钩子模板仍以 `draft: true` 留在 content，供 `verify` 校验模板 |
 | `scripts/verify.mjs` | 质量门 12 类检查（见 §7） |
-| `scripts/og.html` | OG 图模板（改文案后用无头 Chrome 重出 PNG） |
+| `scripts/og.mjs` | 按 `site.config` 重出 OG 图（`npm run og`） |
 | `.github/workflows/ci.yml` | PR / main：`npm ci` → `npm run build` → `npm run verify` |
 | `docs/DEPLOY.md` | Cloudflare Pages 接入、Tally、CF Web Analytics、上线前检查清单 |
 
@@ -444,3 +445,33 @@ GitHub Actions（`.github/workflows/ci.yml`）：`npm ci` → `npm run build` �
 **模板迁移**：`src/content/cases/sample-draft.md` 已移出内容目录，改写为 `docs/templates/case.md`（补了 `origin` / `sources` 用法与两条硬规则）；钩子草稿 `src/content/notes/sample-draft.md` 仍以 `draft: true` 留在 content，让 `verify` 继续校验钩子模板。
 
 **替换节奏建议**：第 1 个客户案例确认脱敏后，替换同分类的那篇「公开拆解」，而不是直接删除——保留公开拆解作为对照，读者能看到你自己项目的数字长什么样。
+
+
+---
+
+## 附录三：模板化收尾（2026-12-28）
+
+自有站上线后，为「下一个客户能一条命令起站」做了最后一轮去品牌化与模板化，以下是相对前文的变更（前文保留作历史记录）：
+
+- **robots** 由静态 `public/robots.txt` 改为 `src/pages/robots.txt.ts`，从 `site.config` 生成；换域名不再需要改文件。
+- **OG 图** 由静态 `scripts/og.html` 改为 `scripts/og.mjs`：读取 `site.config` 的品牌名 / 副标 / 解释句 / 域名后调无头 Chrome 输出 `public/og/default.png`（`npm run og`）。
+- **`src/pages/contact.astro`** 的 h1 改为 `联系${site.brand.name}`；`verify` 的品牌字面量扫描从 components / layouts / styles 扩到 **pages / lib**（`src/content/**` 与 `site.config.ts` 除外）。
+- **`scripts/tally-provision.mjs`** 不再写死品牌、域名、栏目名与感谢路径，全部读 `site.config.ts`，换客户站可直接复用。
+- **新增 `scripts/new-client.mjs`**：`node scripts/new-client.mjs --profile client.json --out ../slug [--install] [--git]` 生成新客户站（框架 + 文档 + 配置 + starter 内容 + OG + 包名 / wrangler 名）；starter 在 `docs/templates/starter/`，profile 示例在 `docs/templates/client-profile.example.json`。已用演示 profile 在临时目录实测：`npm install` → `npm run verify` 全绿（12 页，含 2 页草稿预览），robots / sitemap / canonical 均为新域名，OG 图为新品牌，且无旧品牌残留。
+- **新增文档**：`docs/SOP-REVIEW.md`（SOP 对照复盘 + 推广跟进待办）、`docs/CLIENT-DELIVERY.md`（客户站交付手册：资料清单 → 起站 → 改写清单 → 表单邮箱 → 部署 → 验收 → 交接 → 母版同步）。
+- 说明：目录树中早期列出的 `docs/TEMPLATE.md` / `docs/CONTENT-GUIDE.md` 实际未单独成文，内容并入 `README.md`、`docs/FORMS-EMAIL.md` 与本次两份新文档。
+
+
+---
+
+## 附录三：模板化收尾（2026-12-28）
+
+自有站上线后，为「下一个客户能一条命令起站」做了最后一轮去品牌化与模板化，以下是相对前文的变更（前文保留作历史记录）：
+
+- **robots** 由静态 `public/robots.txt` 改为 `src/pages/robots.txt.ts`，从 `site.config` 生成；换域名不再需要改文件。
+- **OG 图** 由静态 `scripts/og.html` 改为 `scripts/og.mjs`：读取 `site.config` 的品牌名 / 副标 / 解释句 / 域名后调无头 Chrome 输出 `public/og/default.png`（`npm run og`）。
+- **`src/pages/contact.astro`** 的 h1 改为 `联系${site.brand.name}`；`verify` 的品牌字面量扫描从 components / layouts / styles 扩到 **pages / lib**（`src/content/**` 与 `site.config.ts` 除外）。
+- **`scripts/tally-provision.mjs`** 不再写死品牌、域名、栏目名与感谢路径，全部读 `site.config.ts`，换客户站可直接复用。
+- **新增 `scripts/new-client.mjs`**：`node scripts/new-client.mjs --profile client.json --out ../slug [--install] [--git]` 生成新客户站（框架 + 文档 + 配置 + starter 内容 + OG + 包名 / wrangler 名）；starter 在 `docs/templates/starter/`，profile 示例在 `docs/templates/client-profile.example.json`。已用演示 profile 在临时目录实测：`npm install` → `npm run verify` 全绿（12 页，含 2 页草稿预览），robots / sitemap / canonical 均为新域名，OG 图为新品牌，且无旧品牌残留。
+- **新增文档**：`docs/SOP-REVIEW.md`（SOP 对照复盘 + 推广跟进待办）、`docs/CLIENT-DELIVERY.md`（客户站交付手册：资料清单 → 起站 → 改写清单 → 表单邮箱 → 部署 → 验收 → 交接 → 母版同步）。
+- 说明：目录树中早期列出的 `docs/TEMPLATE.md` / `docs/CONTENT-GUIDE.md` 实际未单独成文，内容并入 `README.md`、`docs/FORMS-EMAIL.md` 与本次两份新文档。

@@ -57,7 +57,7 @@ const cases = defineCollection({
       /** 案例对应到哪一层服务，详情页据此内链 */
       relatedService: z.enum(['diagnosis', 'build', 'coaching']),
       /**
-       * 案例来源：client = 今朝无量承接并获客户确认脱敏的项目；
+       * 案例来源：client = 本方承接并获客户确认脱敏的项目；
        * public = 公开报道 / 官方案例页里的第三方案例拆解（不是自己的项目）。
        * 页面会据此在标题区打「公开案例拆解」标记，避免读者误认。
        */
@@ -73,7 +73,7 @@ const cases = defineCollection({
     }),
 });
 
-/** 钩子文章 / 今朝有数（SOP-04）：结论前置 3 句、数据、失败、边界、5—8 项检查表、更新记录 */
+/** 钩子文章（SOP-04）：结论前置 3 句、数据、失败、边界、5—8 项检查表、更新记录 */
 const notes = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/notes' }),
   schema: z

@@ -7,14 +7,14 @@
 ## 1. Cloudflare Pages 接入
 
 1. 登录 Cloudflare Dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**。
-2. 选仓库 `CoderJimt/jinzhaowuliang`。
+2. 选仓库（本仓库，或客户站自己的仓库）。
 3. 构建配置：
    - Framework preset：`Astro`
    - Build command：`npm run build`
    - Build output directory：`dist`
 4. 环境变量（**必须加**）：
    - `NODE_VERSION` = `22`
-5. 保存并部署。首次构建约 1 分钟，成功后得到 `https://jinzhaowuliang.pages.dev`。
+5. 保存并部署。首次构建约 1 分钟，成功后得到 `https://<项目名>.pages.dev`。
 6. PR 会自动得到预览地址；`main` 的每次合并自动上线生产。
 
 > 构建次数：每次 push 1 次构建，每周发 1–3 页远低于 Pages Free 的 500 次/月。
@@ -31,7 +31,7 @@
 
 ```jsonc
 {
-  "name": "jinzhaowuliang",
+  "name": "<项目名>",
   "compatibility_date": "2026-12-24",
   "assets": {
     "directory": "./dist",

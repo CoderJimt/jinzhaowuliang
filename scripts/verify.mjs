@@ -16,7 +16,7 @@
  *   R2  robots.txt 放行四个 AI 爬虫，Sitemap 行与配置一致
  *   R5  sitemap.xml = 全部已索引页面（无遗漏、无多余、无重复）
  *   R9  站内链接无死链
- *   R10 组件 / 布局 / 样式里不出现品牌字面量（模板化前提）
+ *   R10 组件 / 布局 / 页面 / 逻辑 / 样式里不出现品牌字面量（模板化前提）
  *   脚本白名单：页面只能加载同源脚本或配置里列出的外部脚本
  */
 import { createServer } from 'node:http';
@@ -365,9 +365,9 @@ for (const page of pages) {
   if (dead.length > 0) fail('R9', `站内死链 ${dead.length} 处：${dead.join('；')}`);
 }
 
-/* ---------------- R10：组件 / 布局 / 样式不出现品牌字面量 ---------------- */
+/* ---------------- R10：组件 / 布局 / 页面 / 逻辑 / 样式不出现品牌字面量 ---------------- */
 {
-  const scanDirs = ['src/components', 'src/layouts', 'src/styles'];
+  const scanDirs = ['src/components', 'src/layouts', 'src/pages', 'src/lib', 'src/styles'];
   const forbidden = [brandName, ...altNames, new URL(siteUrl).hostname].filter(Boolean);
   for (const dir of scanDirs) {
     const abs = join(root, dir);
@@ -388,6 +388,7 @@ if (!tallyDiagnosis) warn('forms.tallyDiagnosisUrl 为空：联系页的诊断�
 if (!tallySubscribe) warn('forms.tallySubscribeUrl 为空：资源页的订阅表单目前显示「接入中」，上线前填入 Tally 嵌入地址');
 if (!contactEmail) warn('contact.email 为空：联系页与页脚不渲染邮箱，上线前填写');
 if (sameAsConfigured.length === 0) warn('brand.sameAs 为空：Person schema 暂不输出 sameAs，平台账号占位后填进配置');
+if (/待填|TODO|占位/.test(cfgSrc)) warn('src/site.config.ts 里仍有「待填 / 占位」字样：品牌文案还没换成客户真实内容');
 
 /* ---------------- 输出 ---------------- */
 server.close();
