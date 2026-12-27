@@ -86,6 +86,8 @@
 
 ## 4. Tally：建两个表单
 
+> 已用 Tally API 自动建好：诊断问卷 `gb4KMJ`、订阅 `yXDV9d`（嵌入地址已写入 `src/site.config.ts`）。重建或换账号时用 `scripts/tally-provision.mjs`：`TALLY_API_KEY=tly-xxx NOTIFY_EMAIL=you@example.com node scripts/tally-provision.mjs`（同名表单会跳过，`--dry-run` 只打印 payload）。下面手工步骤留作对照。
+
 ### 4.1 诊断问卷（`/contact/` 用）
 
 字段在 SOP-01 基础上做了一处调整：**不强制填姓名**，改为「怎么称呼你」选填。冷流量第一次接触就被要求填真实姓名，摩擦大、也容易让人觉得在收集个人信息；诊断只需要「能回信 + 说清场景」两样，名字不影响判断。
@@ -177,7 +179,7 @@ contact: {
 },
 ```
 
-若表单比默认高度长（出现框内滚动条），改两处 `height`：`src/pages/contact.astro`（当前 760）、`src/pages/resources.astro`（当前 520）。
+若表单比默认高度长（出现框内滚动条），改两处 `height`：`src/pages/contact.astro`（当前 1240，诊断问卷全部字段与提交按钮一屏可见）、`src/pages/resources.astro`（当前 520）。
 
 ---
 
