@@ -7,7 +7,9 @@ import { pageTitle } from '../lib/seo';
 import { contactPage } from '../lib/schema';
 
 const h1 = '联系今朝无量';
-const description = `联系${site.brand.name}：填写诊断问卷，或直接发邮件说明你的场景。${site.contact.responseTime}。`;
+const description = site.contact.email
+  ? `联系${site.brand.name}：填写诊断问卷，或直接发邮件说明你的场景。${site.contact.responseTime}。`
+  : `联系${site.brand.name}：填写诊断问卷，5 分钟说清你的场景。${site.contact.responseTime}。`;
 const jsonLd = [contactPage('/contact/', { name: h1, description })];
 ---
 <BaseLayout title={pageTitle(h1)} description={description} jsonLd={jsonLd}>
@@ -28,7 +30,7 @@ const jsonLd = [contactPage('/contact/', { name: h1, description })];
     <div class="container">
       <h2 class="section-title">诊断问卷</h2>
       <p class="lede">5 分钟填完。我会在{site.contact.responseTime}，并约一次 30 或 60 分钟的访谈。</p>
-      <TallyEmbed src={site.forms.tallyDiagnosisUrl} title="诊断问卷" height={760} />
+      <TallyEmbed src={site.forms.tallyDiagnosisUrl} title="诊断问卷" height={1240} />
     </div>
   </section>
 
