@@ -1,4 +1,6 @@
 ---
+import { site } from '../site.config';
+
 interface Props {
   /** Tally 嵌入地址；为空时显示「接入中」占位与联系提示 */
   src?: string;
@@ -7,6 +9,7 @@ interface Props {
 }
 
 const { src, title, height = 640 } = Astro.props;
+const email = site.contact.email;
 ---
 {src ? (
   <div class="tally" data-tally-embed>
@@ -21,6 +24,16 @@ const { src, title, height = 640 } = Astro.props;
 ) : (
   <div class="tally tally-pending" data-tally-pending>
     <p class="tally-title">{title}</p>
-    <p class="muted">问卷正在接入，稍后开放。在此之前，可以先用邮件或站内联系方式说明你的情况。</p>
+    <p class="muted">
+      {
+        email ? (
+          <>
+            表单正在接入，稍后开放。急着联系可以直接发邮件到 <a href={`mailto:${email}`}>{email}</a>。
+          </>
+        ) : (
+          '表单正在接入，稍后开放。'
+        )
+      }
+    </p>
   </div>
 )}

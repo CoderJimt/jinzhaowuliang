@@ -63,7 +63,7 @@ Pages 项目 → **Metrics** → 开启 **Web Analytics**（免费）。
 
 > 逐步操作、字段表、验证方法与故障排查见 **[`FORMS-EMAIL.md`](./FORMS-EMAIL.md)**。下面只留最小要点。
 
-在 <https://tally.so> 建两个表单：**诊断问卷**（字段与 SOP-01 一致）与**订阅表单**（邮箱 + 称呼）。
+在 <https://tally.so> 建两个表单：**诊断问卷**（字段表见 `FORMS-EMAIL.md` §4.1；**不强制填真实姓名**，称呼选填）与**订阅表单**（邮箱 + 称呼，称呼选填）。
 
 1. **Settings → Redirect on completion** 打开，填绝对 URL：
    - 诊断问卷 → `https://jinzhaowuliang.com/thanks-diagnosis/`

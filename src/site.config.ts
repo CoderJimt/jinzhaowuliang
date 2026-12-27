@@ -50,8 +50,10 @@ export const site = {
 
   forms: {
     /** Tally 嵌入地址（https://tally.so/embed/xxxx），留空则页面显示待接入说明 */
-    tallyDiagnosisUrl: '',
-    tallySubscribeUrl: '',
+    tallyDiagnosisUrl:
+      'https://tally.so/embed/gb4KMJ?alignLeft=1&hideTitle=1&transparentBackground=1',
+    tallySubscribeUrl:
+      'https://tally.so/embed/yXDV9d?alignLeft=1&hideTitle=1&transparentBackground=1',
     /** Tally 后台「提交后跳转」到这两个地址，用来把提交计成一次页面浏览（转化） */
     thanksDiagnosisPath: '/thanks-diagnosis/',
     thanksSubscribePath: '/thanks-subscribe/',
