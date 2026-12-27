@@ -317,7 +317,7 @@ GitHub Actions（`.github/workflows/ci.yml`）：`npm ci` → `npm run build` �
 | `forms.thanksDiagnosisPath` / `thanksSubscribePath` | `/thanks-diagnosis/`、`/thanks-subscribe/`（填进 Tally 的提交后跳转设置） | 转化计数 |
 | `analytics.allowedScriptOrigins` | `static.cloudflareinsights.com`、`tally.so` | 质量门的脚本白名单 |
 | `noindexPaths` | 两个感谢页 | sitemap 排除、`verify` 判定 noindex 页 |
-| `contact.email` | 当前留空（留空则页面不渲染邮箱，`verify` 给出上线提醒） | 联系页、页脚 |
+| `contact.email` | `hello@jinzhaowuliang.com`（已通过 Cloudflare Email Routing 转发到个人邮箱） | 联系页、页脚 |
 | `contact.responseTime` | 工作日 1–2 个工作日内回复 | 联系页、感谢页、页脚 |
 
 ### 8.3 模板化机制（SOP-08 搭客户站 = 7 步）
@@ -366,7 +366,7 @@ GitHub Actions（`.github/workflows/ci.yml`）：`npm ci` → `npm run build` �
 | D5 | 域名 | **`https://jinzhaowuliang.com` 已定** | `src/site.config.ts → brand.url` |
 | D6 | 首页主 CTA | **做诊断**，「看案例」作次级文本链 | `src/pages/index.astro` |
 
-上线前还需你补三项配置（`verify` 会持续提醒，不阻断构建）：`forms.tallyDiagnosisUrl` / `forms.tallySubscribeUrl`（Tally 嵌入地址）、`contact.email`、`brand.sameAs`（平台账号链接，有几个填几个）。
+三项配置已全部落地：`forms.tallyDiagnosisUrl` / `forms.tallySubscribeUrl`（Tally 嵌入地址，已用 API 创建 `gb4KMJ` / `yXDV9d`）、`contact.email`（`hello@jinzhaowuliang.com`）。仅 `brand.sameAs` 留空（平台账号建好后填，function verify 仍提醒）。
 
 ---
 

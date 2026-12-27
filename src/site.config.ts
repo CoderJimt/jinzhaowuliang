@@ -64,7 +64,7 @@ export const site = {
 
   contact: {
     /** 对外邮箱，留空时联系页不渲染邮箱行 */
-    email: '',
+    email: 'hello@jinzhaowuliang.com',
     /** 对外承诺的响应时间 */
     responseTime: '工作日 1–2 个工作日内回复',
   },
