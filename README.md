@@ -51,10 +51,11 @@ src/
   lib/                  schema（JSON-LD 生成器）/ seo / dates / content（草稿过滤）
   pages/                路由，见 docs/technical-plan.md §3
   styles/global.css     设计令牌与全站样式
-public/                 favicon.svg / og/default.png（robots.txt 与 sitemap.xml 由端点按配置生成）
+public/                 favicon.svg / og/default.png / IndexNow key 文件（robots.txt 与 sitemap.xml 由端点按配置生成）
 scripts/
   verify.mjs            质量门（SOP 验收自动化）
   og.mjs                按 site.config 重出 OG 图（npm run og）
+  indexnow.mjs          把 sitemap 里的 URL 推给 Bing 等（npm run indexnow，无需登录站长平台）
   new-client.mjs        一条命令生成新客户站（下方「给客户起一个新站」）
   tally-provision.mjs   用 Tally API 建诊断问卷 + 订阅表单（读 site.config）
 docs/                   技术方案 / SOP 复盘 / 客户交付手册 / 部署 / 表单邮箱 / templates
