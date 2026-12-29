@@ -56,6 +56,7 @@ scripts/
   verify.mjs            质量门（SOP 验收自动化）
   og.mjs                按 site.config 重出 OG 图（npm run og）
   indexnow.mjs          把 sitemap 里的 URL 推给 Bing 等（npm run indexnow，无需登录站长平台）
+  baidu-push.mjs        百度普通收录 API 提交（BAIDU_TOKEN=… npm run baidu）
   new-client.mjs        一条命令生成新客户站（下方「给客户起一个新站」）
   tally-provision.mjs   用 Tally API 建诊断问卷 + 订阅表单（读 site.config）
 docs/                   技术方案 / SOP 复盘 / 客户交付手册 / 部署 / 表单邮箱 / templates

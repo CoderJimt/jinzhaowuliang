@@ -14,6 +14,7 @@
     "verify": "PUBLIC_SHOW_DRAFTS=1 VERIFY_OUT_DIR=dist-verify astro build && node scripts/verify.mjs",
     "og": "node scripts/og.mjs",
     "indexnow": "node scripts/indexnow.mjs",
+    "baidu": "node scripts/baidu-push.mjs",
     "new:client": "node scripts/new-client.mjs"
   },
   "dependencies": {
