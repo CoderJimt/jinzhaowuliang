@@ -27,6 +27,7 @@ const { jsonLd = [], ...seo } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <Seo {...seo} />
+    {site.verification.baidu && <meta name="baidu-site-verification" content={site.verification.baidu} />}
     <JsonLd data={jsonLd} />
   </head>
   <body>

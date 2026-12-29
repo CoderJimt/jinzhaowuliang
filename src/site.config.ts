@@ -59,6 +59,11 @@ export const site = {
     thanksSubscribePath: '/thanks-subscribe/',
   },
 
+  /** 搜索引擎站长平台验证：填平台给的 content 值；留空则不输出对应 meta */
+  verification: {
+    baidu: 'codeva-Ni2ZVYT3zT',
+  },
+
   /** 不进 sitemap、输出 noindex 的路径；robots 与 pages 共用 */
   noindexPaths: ['/thanks-diagnosis/', '/thanks-subscribe/'],
 
