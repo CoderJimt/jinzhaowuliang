@@ -320,7 +320,8 @@ npm run og         # 改完 site.config 后重出 public/og/default.png
 | 位置 | 改什么 |
 |---|---|
 | \`src/site.config.ts\` | 副标、解释句、栏目名、邮箱、sameAs；表单地址等 Tally 建好后填 |
-| \`src/content/services/{diagnosis,build,coaching}.md\` | 三层服务包：适合谁 / 不适合谁 / 交付物 / 报价口径 / FAQ（当前是占位） |
+| \`src/content/services/{diagnosis,build,coaching}.md\` | 三层服务包：适合谁 / 不适合谁 / 起价与区间 / 报价包含不包含 / 报价口径 / FAQ（当前是占位示例） |
+| \`src/lib/pricing.ts\` | 诊断费抵扣、变更单、付款与退出规则（当前是母版示例，按客户报价改写） |
 | \`src/content/cases/\` | 写客户真实案例（复制 \`docs/templates/case.md\`，删掉 \`sample-draft.md\` 前先确认 verify 覆盖） |
 | \`src/content/notes/\` | 写钩子文章（复制 \`docs/templates/note.md\`） |
 | \`src/pages/about.astro\` | 「在做的事」段按 ${name} 的真实定位改写 |

@@ -265,6 +265,15 @@ for (const page of pages) {
     const svc = nodes.find((n) => n['@type'] === 'Service');
     const offers = svc?.hasOfferCatalog?.itemListElement ?? [];
     if (offers.length !== 3) fail('R3', `${route} 的 Service 应挂 3 个 Offer，实际 ${offers.length}`);
+    for (const offer of offers) {
+      const spec = offer?.priceSpecification;
+      if (!spec || spec.priceCurrency !== 'CNY' || !(Number(spec.price) > 0)) {
+        fail('R3', `${route} 的 Offer「${offer?.itemOffered?.name ?? '?'}」缺少人民币起价（priceSpecification）`);
+      }
+    }
+    const prices = (html.match(/data-service-price=/g) ?? []).length;
+    if (prices !== 3) fail('SOP-05', `${route} 应展示 3 个服务起价（data-service-price），实际 ${prices}`);
+    if (!html.includes('data-pricing-rules')) fail('SOP-05', `${route} 缺少报价、抵扣与变更单规则区（data-pricing-rules）`);
     const faq = nodes.find((n) => n['@type'] === 'FAQPage');
     if ((faq?.mainEntity?.length ?? 0) < 3) fail('R3', `${route} 的 FAQPage 少于 3 个问题`);
   }

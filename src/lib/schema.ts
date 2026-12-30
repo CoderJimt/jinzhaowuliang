@@ -112,7 +112,16 @@ export function article(opts: {
   };
 }
 
-export function service(tiers: { name: string; summary: string; tier: string }[]): Json {
+export function service(
+  tiers: {
+    name: string;
+    summary: string;
+    tier: string;
+    priceFrom: number;
+    priceUnit: string;
+    priceRange: string;
+  }[],
+): Json {
   return {
     '@type': 'Service',
     '@id': `${base}/services/#service`,
@@ -132,6 +141,15 @@ export function service(tiers: { name: string; summary: string; tier: string }[]
           description: t.summary,
           url: `${absUrl('/services/')}#${t.tier}`,
         },
+        priceCurrency: 'CNY',
+        price: t.priceFrom,
+        priceSpecification: {
+          '@type': 'UnitPriceSpecification',
+          priceCurrency: 'CNY',
+          price: t.priceFrom,
+          ...(t.priceUnit === '起' ? {} : { unitText: t.priceUnit }),
+        },
+        description: t.priceRange,
       })),
     },
   };

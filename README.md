@@ -8,6 +8,7 @@
 - 客户站交付手册（可复用模板）：[`docs/CLIENT-DELIVERY.md`](docs/CLIENT-DELIVERY.md)
 - 部署手册：[`docs/DEPLOY.md`](docs/DEPLOY.md)
 - 表单与邮箱接入（Tally + Resend 操作手册）：[`docs/FORMS-EMAIL.md`](docs/FORMS-EMAIL.md)
+- 报价与边界清单（合同附件）：[`docs/PRICING-BOUNDARY.md`](docs/PRICING-BOUNDARY.md)
 - 内容模板：[`docs/templates/`](docs/templates/)（案例 / 钩子文章 / 脱敏确认 / starter / client-profile 示例）
 
 ## 技术栈（刻意保持最小）
@@ -48,7 +49,7 @@ src/
     services/           服务三层包（SOP-05）
   layouts/BaseLayout.astro
   components/           Seo / JsonLd / Header / Footer / BrandMark / CtaBlock / TallyEmbed / CaseCard / NoteCard
-  lib/                  schema（JSON-LD 生成器）/ seo / dates / content（草稿过滤）
+  lib/                  schema（JSON-LD 生成器）/ seo / dates / content（草稿过滤）/ pricing（报价与抵扣规则）
   pages/                路由，见 docs/technical-plan.md §3
   styles/global.css     设计令牌与全站样式
 public/                 favicon.svg / og/default.png / IndexNow key 文件（robots.txt 与 sitemap.xml 由端点按配置生成）
@@ -79,7 +80,7 @@ docs/                   技术方案 / SOP 复盘 / 客户交付手册 / 部署 
 - `data` 的 `note` 列写清口径：自有实测写「本方实测，样本 N」；引用公开报道写来源 + 日期，正文另加一段口径说明。
 - 判断是推断时，正文以「拆解判断：」开头，别写成结论。
 
-**改服务包**：直接编辑 `src/content/services/{diagnosis,build,coaching}.md`；每个包至少 3 条 FAQ（同时喂给 `FAQPage`）。
+**改服务包**：直接编辑 `src/content/services/{diagnosis,build,coaching}.md`。除原有字段外，必须填 `priceFrom`（人民币整数起价）、`priceUnit`（次 / 起 / 月）、`priceRange`（档位或区间说明）、`priceIncludes` 与 `priceExcludes`（报价包含 / 不包含）；服务页会展示起价，并把 `Offer.priceSpecification` 写进 JSON-LD。抵扣、变更单、付款与退出规则统一在 `src/lib/pricing.ts`，合同边界清单在 `docs/PRICING-BOUNDARY.md`；改数字时三处同步，再跑 `npm run verify`。每个包至少 3 条 FAQ（同时喂给 `FAQPage`）。
 
 **公开层红线**（SOP-04）：不写完整脚本库、参数模板、投放组合、交付流程、客户敏感数据；客户名、账号名、金额一律脱敏，并在案例页的「脱敏说明」里写清脱敏方式。
 
@@ -87,7 +88,7 @@ docs/                   技术方案 / SOP 复盘 / 客户交付手册 / 部署 
 
 ## 质量门
 
-`npm run verify` 检查：正文直出（200 + 可见正文长度 + 唯一 h1）、title/description/canonical/og:image、JSON-LD 可解析且类型与路由匹配、每页唯一主 CTA、案例七块结构与指标/失败点、钩子结论 3 条与自查 5–8 项、robots 四个 AI 爬虫、sitemap 与页面集合一致、站内无死链、组件/布局/样式不出现品牌字面量、外部脚本白名单。CI（`.github/workflows/ci.yml`）在 PR 与 `main` 上强制跑。
+`npm run verify` 检查：正文直出（200 + 可见正文长度 + 唯一 h1）、title/description/canonical/og:image、JSON-LD 可解析且类型与路由匹配（含三个服务 Offer 的人民币起价）、每页唯一主 CTA、案例七块结构与指标/失败点、钩子结论 3 条与自查 5–8 项、服务页 3 个起价与报价规则区、robots 四个 AI 爬虫、sitemap 与页面集合一致、站内无死链、组件/布局/样式不出现品牌字面量、外部脚本白名单。CI（`.github/workflows/ci.yml`）在 PR 与 `main` 上强制跑。
 
 ## 给客户起一个新站（模板化）
 

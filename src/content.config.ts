@@ -112,6 +112,15 @@ const services = defineCollection({
     clientInputs: z.array(z.string().min(1)).min(1),
     acceptance: z.array(z.string().min(1)).min(1),
     notPromised: z.array(z.string().min(1)).min(1),
+    /** 起价（人民币整数元）与计价单位：次 / 起 / 月，服务页直接展示，并写进 Offer */
+    priceFrom: z.number().int().positive(),
+    priceUnit: z.string().min(1),
+    /** 区间或档位说明，例如「轻诊断 ¥299 / 30 分钟；全诊断 ¥699 / 60 分钟」 */
+    priceRange: z.string().min(2),
+    /** 报价包含 / 不包含（商业边界，区别于「不承诺」） */
+    priceIncludes: z.array(z.string().min(1)).min(1),
+    priceExcludes: z.array(z.string().min(1)).min(1),
+    /** 计价与抵扣口径（与 docs/PRICING-BOUNDARY.md 一致） */
     priceStructure: z.string().min(5),
     faq: z.array(z.object({ q: z.string().min(2), a: z.string().min(2) })).min(3),
   }),

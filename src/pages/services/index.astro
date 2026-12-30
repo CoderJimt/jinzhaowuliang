@@ -5,13 +5,23 @@ import { site } from '../../site.config';
 import { getServices } from '../../lib/content';
 import { pageTitle } from '../../lib/seo';
 import { service, faqPage } from '../../lib/schema';
+import { pricingRules, pricingFootnote, priceHead } from '../../lib/pricing';
 
 const services = await getServices();
 const faqs = services.flatMap((s) => s.data.faq);
 const h1 = '服务与边界：诊断 / 搭建 / 陪跑';
-const description = `${site.brand.name}的三层服务包：诊断包、搭建包、陪跑包。每层都写清适合谁、不适合谁、交付物、周期、验收、报价结构与不承诺项。`;
+const description = `${site.brand.name}的三层服务包：诊断包、搭建包、陪跑包。每层都写清适合谁、不适合谁、交付物、周期、验收、起价与包含不包含、抵扣与变更单规则、不承诺项。`;
 const jsonLd = [
-  service(services.map((s) => ({ name: s.data.name, summary: s.data.summary, tier: s.data.tier }))),
+  service(
+    services.map((s) => ({
+      name: s.data.name,
+      summary: s.data.summary,
+      tier: s.data.tier,
+      priceFrom: s.data.priceFrom,
+      priceUnit: s.data.priceUnit,
+      priceRange: s.data.priceRange,
+    })),
+  ),
   faqPage('/services/', faqs),
 ];
 ---
@@ -21,7 +31,7 @@ const jsonLd = [
       <p class="eyebrow">服务</p>
       <h1>{h1}</h1>
       <p class="lede">
-        先看每一层的「适合谁、不适合谁、不承诺什么」。如果看完能自己判断，就不需要聊；判断不了，再提交诊断问卷。
+        先看每一层的「适合谁、不适合谁、不承诺什么」，再看起价与包含范围。如果看完能自己判断，就不需要聊；判断不了，再提交诊断问卷。
       </p>
     </div>
   </header>
@@ -33,6 +43,10 @@ const jsonLd = [
           <div class="tier-head">
             <span class="tier-num">0{i + 1}</span>
             <h2>{s.data.name}</h2>
+            <p class="tier-price" data-service-price={s.data.priceFrom}>
+              <strong>{priceHead(s.data.priceFrom, s.data.priceUnit)}</strong>
+              {s.data.priceRange && <span class="tier-price-note">{s.data.priceRange}</span>}
+            </p>
           </div>
           <p class="lede">{s.data.summary}</p>
 
@@ -49,6 +63,25 @@ const jsonLd = [
               <h3>不适合谁</h3>
               <ul>
                 {s.data.notFitFor.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div class="tier-grid tier-grid--price">
+            <div class="panel">
+              <h3>报价包含</h3>
+              <ul>
+                {s.data.priceIncludes.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+            <div class="panel panel--no">
+              <h3>报价不包含</h3>
+              <ul>
+                {s.data.priceExcludes.map((item) => (
                   <li>{item}</li>
                 ))}
               </ul>
@@ -93,9 +126,35 @@ const jsonLd = [
     }
   </div>
 
+  <section class="section pricing-rules" id="rules" data-pricing-rules>
+    <div class="container">
+      <p class="eyebrow">规则</p>
+      <h2 class="section-title">报价、抵扣与变更单</h2>
+      <p class="lede">
+        价格写在明面上，超出确认范围的改动只有「变更单」一条通道；先把规则写清，合作时不用每次临时谈。
+      </p>
+      <div class="rules-grid">
+        {pricingRules.map((rule) => (
+          <div class="rules-col" data-rule={rule.key}>
+            <h3>{rule.title}</h3>
+            <ul>
+              {rule.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <p class="rules-note">{pricingFootnote}</p>
+    </div>
+  </section>
+
   <section class="section">
     <div class="container">
-      <CtaBlock kind="diagnosis" note="先填问卷，再约 30 或 60 分钟访谈；诊断费可在后续搭建包中抵扣。" />
+      <CtaBlock
+        kind="diagnosis"
+        note="先填问卷，再约 30 或 60 分钟访谈；轻诊断 ¥299、全诊断 ¥699，30 天内签约搭建可全额抵扣。"
+      />
     </div>
   </section>
 </BaseLayout>

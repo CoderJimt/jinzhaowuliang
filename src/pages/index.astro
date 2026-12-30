@@ -6,6 +6,7 @@ import { site } from '../site.config';
 import { getCases, getServices } from '../lib/content';
 import { homeTitle } from '../lib/seo';
 import { person, website, profilePage } from '../lib/schema';
+import { priceHead } from '../lib/pricing';
 
 const cases = (await getCases()).slice(0, 3);
 const hasPublicCase = cases.some((c) => c.data.origin === 'public');
@@ -102,6 +103,7 @@ const jsonLd = [website(), person(), profilePage('/', { name: title, description
               <a class="card card--link" href={`/services/#${s.data.tier}`}>
                 <p class="card-kicker">
                   <span class="chip">{s.data.name}</span>
+                  <span class="card-price">{priceHead(s.data.priceFrom, s.data.priceUnit)}</span>
                 </p>
                 <p class="card-text">{s.data.summary}</p>
                 <span class="card-link">看适合谁、不适合谁 →</span>

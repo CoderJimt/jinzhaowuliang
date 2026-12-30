@@ -103,7 +103,8 @@ npm run verify     # 应全绿，只剩 sameAs / Tally / 邮箱 等提醒
 | 文件 | 改什么 | 是否必须 |
 |---|---|---|
 | `src/site.config.ts` | 副标、解释句、栏目名、邮箱、sameAs；Tally 地址（§6） | 必须 |
-| `src/content/services/{diagnosis,build,coaching}.md` | 三层服务包全部内容（当前是占位示例） | 必须 |
+| `src/content/services/{diagnosis,build,coaching}.md` | 三层服务包全部内容：起价 `priceFrom` / 单位 `priceUnit` / 区间 `priceRange` / 包含不包含 / 交付物 / FAQ（当前是占位示例） | 必须 |
+| `src/lib/pricing.ts` | 诊断费抵扣、变更单、付款与退出规则（当前是母版示例，按客户实际报价改写） | 必须 |
 | `src/content/cases/*.md` | 删掉 `sample-draft.md`（或保留作模板，别发布），按 `docs/templates/case.md` 写 ≥3 篇 | 必须 |
 | `src/content/notes/*.md` | 按 `docs/templates/note.md` 写文章；主题按客户行业定 | 必须 |
 | `src/pages/about.astro` | 「在做的事」段（现文案是 AI 带货短视频口径）；「怎么判断案例可信」「案例从哪里来」「不承诺什么」是通用方法，可保留微调 | 必须 |
